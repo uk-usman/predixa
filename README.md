@@ -1,4 +1,4 @@
-# Predixa — what's in this zip
-1. backend.zip — upload to your server (subdomain root) and EXTRACT there, open /install.php, then delete it.
-2. android/ — upload the CONTENTS of this folder to a GitHub repo, then build it with Codemagic (codemagic.yaml included).
-3. INSTALLATION-GUIDE.html — open in a browser for step-by-step instructions (the same guide is also live at https://your-api-domain/docs/ once the backend is installed).
+# Predixa Android
+Kotlin + Jetpack Compose. Upload this folder's contents to the root of a GitHub repo, connect it in Codemagic (uses `codemagic.yaml`).
+Set `API_BASE` (your server's `https://…/api/v1/`) as a Codemagic variable in group `predixa`. See the full guide at https://YOUR-API-DOMAIN/docs/.
+3D icons: see `assets/ICONS.md`. Never commit keystores.
