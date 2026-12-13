@@ -1,0 +1,42 @@
+workflows:
+  # 1) FIRST BUILD — run this one first. No signing or extra setup needed. Gives you an installable test APK.
+  android-debug:
+    name: Predixa Android (test APK)
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      java: 17
+      vars:
+        API_BASE: "https://api.yourdomain.com/api/v1/"   # <-- CHANGE to your server address (keep trailing slash)
+    scripts:
+      - name: Create Gradle wrapper
+        script: gradle wrapper --gradle-version 8.7 --distribution-type bin
+      - name: Build debug APK
+        script: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+    artifacts:
+      - app/build/outputs/**/*.apk
+
+  # 2) RELEASE BUILD — signed APK + AAB for Google Play.
+  # Before running: Codemagic > Code signing identities > Android > generate keystore with reference name "predixa_keystore".
+  android-release:
+    name: Predixa Android (signed APK + AAB)
+    instance_type: linux_x2
+    max_build_duration: 40
+    environment:
+      java: 17
+      android_signing:
+        - predixa_keystore
+      vars:
+        API_BASE: "https://api.yourdomain.com/api/v1/"   # <-- CHANGE to your server address (keep trailing slash)
+    scripts:
+      - name: Create Gradle wrapper
+        script: gradle wrapper --gradle-version 8.7 --distribution-type bin
+      - name: Build release APK and AAB
+        script: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/*.aab
